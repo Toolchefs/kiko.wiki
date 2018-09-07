@@ -8,4 +8,4 @@ Kiko was designed and implemented by Toolchefs LTD. We have decided to contribut
 
 Kiko is written completely in python.
 
-This wiki is intended to explain how the code works and to give you an understanding of Kiko structure.
+**This wiki is intended to explain how the code works and to give you an understanding of Kiko structure.**
