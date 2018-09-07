@@ -63,3 +63,15 @@ manager.export_to_file(kb_file)
 cmds.select("testNS:locator1")
 manager.import_from_file(kb_file, prefix_to_add="testNS:", ignore_item_chunks=True)
 ```
+
+### UIs
+
+```
+from kiko.apps.maya.ui import exporter
+d = exporter.MayaExporterDialog()
+d.show()
+
+from kiko.apps.maya.ui import importer
+d = importer.MayaImporterDialog()
+d.show()
+```
