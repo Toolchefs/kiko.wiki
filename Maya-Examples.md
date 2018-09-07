@@ -14,7 +14,7 @@ from maya import cmds
 from kiko.constants import KB_FILE_EXTENSION
 
 manager = manager.MayaKikoManager()
-kb_file = tempfile.mkstemp(suffix=KB_FILE_EXTENSION)
+_, kb_file = tempfile.mkstemp(suffix=KB_FILE_EXTENSION)
 
 # this will export the selected objects
 cmds.select("locator1")
@@ -33,7 +33,7 @@ from kiko.apps.maya import manager
 from kiko.constants import KB_FILE_EXTENSION
 
 manager = manager.MayaKikoManager()
-kb_file = tempfile.mkstemp(suffix=KB_FILE_EXTENSION)
+_, kb_file = tempfile.mkstemp(suffix=KB_FILE_EXTENSION)
 
 # this will export the selected objects
 cmds.select("locator1")
@@ -53,7 +53,7 @@ from kiko.apps.maya import manager
 from kiko.constants import KB_FILE_EXTENSION
 
 manager = manager.MayaKikoManager()
-kb_file = tempfile.mkstemp(suffix=KB_FILE_EXTENSION)
+_, kb_file = tempfile.mkstemp(suffix=KB_FILE_EXTENSION)
 
 # this will export the selected objects
 cmds.select("locator1")
