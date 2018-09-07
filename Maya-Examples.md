@@ -1,8 +1,16 @@
+### Initializing Kiko
+
+```
+from kiko import initialize
+initialize()
+```
+
 ### Export/Import a kb file in Maya
 
 ```
 import tempfile
 from kiko.apps.maya import manager
+from maya import cmds
 from kiko.constants import KB_FILE_EXTENSION
 
 manager = manager.MayaKikoManager()
