@@ -1,20 +1,21 @@
 ### Export a camera animation from Maya
 
 ```
+import kiko
+kiko.initialize()
+
 from maya import cmds
 from kiko.constants import KB_FILE_EXTENSION
 from kiko.apps.maya import manager
 from kiko.operators.staticoperator import staticoperator
 from kiko.operators.curveoperator import curveoperator
 
-manager = manager.MayaKikoManager()
-kb_file = tempfile.mkstemp(suffix=KB_FILE_EXTENSION)
+man = manager.MayaKikoManager()
+_, kb_file = tempfile.mkstemp(suffix=KB_FILE_EXTENSION)
 
 cv_name = curveoperator.CurveOperator.name()
 st_name = staticoperator.StaticOperator.name()
     
-man = manager.MayaKikoManager()
-
 camera_transform = "camera1"
 camera= "cameraShape1"
     
@@ -27,16 +28,19 @@ man.export_to_file(kb_file, objects=[camera_transform, camera], operators=[cv_na
 ### Import the kiko file on a camera in nuke
 
 ```
+import kiko
+kiko.initialize()
+
 import nuke
 from kiko.apps.nuke import manager
 
-cam = nuke.createNode("Camera2")
+cam = nuke.createNode("Camera")
 
 nm = manager.NukeKikoManager()
 k_root = nm.get_root_from_file(file_path)
 child1 = k_root.child_by_index(0)
 
-nm.import_from_file(file_path, objects=[cam.name.name()],
+nm.import_from_file(file_path, objects=[cam.name()],
                     obj_mapping={child1.name: cam.name()},
                     ignore_item_chunks=True)
 ```
