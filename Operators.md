@@ -19,6 +19,9 @@ You can extend operators and register them into the Operators factory like this:
     factory.register(staticoperator.StaticOperator)
 ```
 
+You should never call app specific modules from inside an operator, you should always call the arg facade methods instead.
+If you write a new operator, please make sure the facade methods you will call are implemented for all the facades you wish to support.
+
 ## Priority
 
 Chunks are saved in a default or user defined order. They are read in the same order when a kiko file is loaded.
