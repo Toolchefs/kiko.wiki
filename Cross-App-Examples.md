@@ -8,14 +8,11 @@ kiko.initialize()
 kb_file= "" 
 
 from maya import cmds
-from kiko.constants import KB_FILE_EXTENSION
 from kiko.apps.maya import manager
 from kiko.operators.staticoperator import staticoperator
 from kiko.operators.curveoperator import curveoperator
 
 man = manager.MayaKikoManager()
-_, kb_file = tempfile.mkstemp(suffix=KB_FILE_EXTENSION)
-
 cv_name = curveoperator.CurveOperator.name()
 st_name = staticoperator.StaticOperator.name()
     
