@@ -39,8 +39,10 @@ cam = nuke.createNode("Camera")
 nm = manager.NukeKikoManager()
 k_root = nm.get_root_from_file(file_path)
 child1 = k_root.child_by_index(0)
+child2 = k_root.child_by_index(1)
 
 nm.import_from_file(kb_file, objects=[cam.name()],
-                    obj_mapping={child1.name: cam.name()},
+                    obj_mapping={child1.name: cam.name(),
+                                 child2.name: cam.name()},
                     ignore_item_chunks=True)
 ```
