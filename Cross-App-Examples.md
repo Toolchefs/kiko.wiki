@@ -4,6 +4,9 @@
 import kiko
 kiko.initialize()
 
+# PATH TO KB FILE
+kb_file= "" 
+
 from maya import cmds
 from kiko.constants import KB_FILE_EXTENSION
 from kiko.apps.maya import manager
@@ -40,7 +43,7 @@ nm = manager.NukeKikoManager()
 k_root = nm.get_root_from_file(file_path)
 child1 = k_root.child_by_index(0)
 
-nm.import_from_file(file_path, objects=[cam.name()],
+nm.import_from_file(kb_file, objects=[cam.name()],
                     obj_mapping={child1.name: cam.name()},
                     ignore_item_chunks=True)
 ```
